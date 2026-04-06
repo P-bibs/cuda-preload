@@ -1,7 +1,8 @@
 # CUDA kernel launch tracing
 
-Working method:
+A minimal working example for hooking CUDA kernel launch to get notified of arguments, grid configuration, and PTX code whenever a program launches a kernel.
 
+Method:
 1. Build the target with shared CUDA runtime so `LD_PRELOAD` can interpose the launch path.
 2. Ensure the executable embeds PTX if you need PTX at runtime.
 3. Launch the program under [`libcuda_trace_preload.so`](/home/paulbib/Development/cuda-trace/libcuda_trace_preload.so).
@@ -51,4 +52,3 @@ Files:
 - [`trace_launch.sh`](/home/paulbib/Development/cuda-trace/trace_launch.sh): helper wrapper for `LD_PRELOAD`
 - [`sample.cu`](/home/paulbib/Development/cuda-trace/sample.cu): minimal repro matching the null-pointer example
 - [`sample_mangled.cu`](/home/paulbib/Development/cuda-trace/sample_mangled.cu): C++-mangled repro used to infer argument types
-# cuda-preload

@@ -1,0 +1,6 @@
+libcuda_trace_preload.so
+sample
+sample_static
+sample_mangled
+sample_with_ptx
+sample_no_ptx
